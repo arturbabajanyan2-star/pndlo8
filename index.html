@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RP Airport</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:linear-gradient(135deg,#0f172a,#1e40af);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.container{
+    max-width:800px;
+    margin:20px auto;
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#06b6d4;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0891b2;
+}
+
+.ticket{
+    margin-top:20px;
+    padding:15px;
+    background:rgba(255,255,255,0.1);
+    border-radius:10px;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>✈ RP Airport</header>
+
+<div class="container">
+
+<input id="name" placeholder="Անուն">
+<input id="surname" placeholder="Ազգանուն">
+
+<select id="country">
+<option>Հայաստան</option>
+<option>Ֆրանսիա</option>
+<option>Գերմանիա</option>
+<option>ԱՄՆ</option>
+<option>Եգիպտոս</option>
+</select>
+
+<input type="date" id="departure">
+<input type="date" id="arrival">
+
+<button onclick="bookFlight()">Ամրագրել</button>
+
+<div class="ticket" id="ticket"></div>
+
+</div>
+
+<script>
+function bookFlight(){
+
+const name=document.getElementById("name").value;
+const surname=document.getElementById("surname").value;
+const country=document.getElementById("country").value;
+
+const ticketId="RP-"+Math.floor(Math.random()*999999);
+
+const ticket=document.getElementById("ticket");
+
+ticket.style.display="block";
+
+ticket.innerHTML=`
+<h3>✅ Ամրագրումը հաջողվեց</h3>
+<p><b>Տոմս:</b> ${ticketId}</p>
+<p><b>Ուղևոր:</b> ${surname} ${name}</p>
+<p><b>Երկիր:</b> ${country}</p>
+`;
+}
+</script>
+
+</body>
+</html>
